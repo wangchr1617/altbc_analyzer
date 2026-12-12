@@ -77,8 +77,7 @@ def plot_grid(analyzer, *, output, dpi, normalization, cmap, ax, title, log_scal
         labels["density"] = "Window occupancy density (Å⁻²)"
     with mpl.rc_context(STYLE):
         fig, ax = _axes(ax)
-        colors = mpl.colormaps[cmap].copy()
-        colors.set_bad("white")
+        colors = mpl.colormaps[cmap].with_extremes(bad="white")
         data = np.ma.masked_where(values == 0, values)
         if np.allclose(np.diff(analyzer.bin_edges), np.diff(analyzer.bin_edges)[0]):
             artist = ax.imshow(

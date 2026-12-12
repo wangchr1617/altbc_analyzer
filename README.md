@@ -14,22 +14,22 @@ Ge-centered ALTBC histograms from the bundled structure and the full 200-frame t
 
 | Single Structure / 单个结构 | Trajectory / 轨迹 |
 |:---:|:---:|
-| [![Single-structure ALTBC](example/figures/poscar_ge.png)](example/figures/poscar_ge.png) | [![Trajectory ALTBC](example/figures/trajectory_ge.png)](example/figures/trajectory_ge.png) |
+| [![Single-structure ALTBC](https://raw.githubusercontent.com/wangchr1617/altbc_analyzer/main/examples/figures/poscar_ge.png)](https://raw.githubusercontent.com/wangchr1617/altbc_analyzer/main/examples/figures/poscar_ge.png) | [![Trajectory ALTBC](https://raw.githubusercontent.com/wangchr1617/altbc_analyzer/main/examples/figures/trajectory_ge.png)](https://raw.githubusercontent.com/wangchr1617/altbc_analyzer/main/examples/figures/trajectory_ge.png) |
 
 ## File Structure / 文件结构
 
 ```text
 altbc_analyzer/
-├── altbc_analyzer/
+├── src/altbc_analyzer/
 │   ├── __init__.py
 │   ├── __main__.py
 │   ├── altbc_analyzer.py
 │   ├── neighbor_list.py
 │   └── plotting.py
-├── example/
+├── examples/
 │   ├── figures/
 │   ├── POSCAR
-│   ├── test.xyz
+│   ├── trajectory.xyz
 │   ├── quickstart.ipynb
 │   └── make_figures.py
 ├── tests/
@@ -41,9 +41,18 @@ altbc_analyzer/
 
 ## Installation / 安装
 
-Requires Python 3.9 or later. Installation in a virtual environment is recommended.
+Requires Python 3.9 or later. Until version 0.2.0 is on PyPI, use the source installation below for the CLI and examples on this page.
 
-需要 Python 3.9 或更高版本，建议在虚拟环境中安装。
+需要 Python 3.9 或更高版本，0.2.0 发布前，请按下方源码安装步骤使用本页的 CLI 和示例。
+
+```bash
+python -m pip install altbc-analyzer
+```
+
+To use the example files in the commands below, run them from a repository checkout.
+以下命令用到了示例文件，请在仓库目录下运行。
+
+### Install from source / 从源码安装
 
 ```bash
 git clone https://github.com/wangchr1617/altbc_analyzer.git
@@ -60,10 +69,10 @@ python -m pip install .
 
 ```bash
 # Single structure / 单个结构
-altbc example/POSCAR --center Ge -o outputs/structure.png
+altbc examples/POSCAR --center Ge -o outputs/structure.png
 
 # Trajectory / 轨迹
-altbc example/test.xyz --trajectory --center Ge --stride 1 \
+altbc examples/trajectory.xyz --trajectory --center Ge --stride 1 \
   --bin-width 0.02 --dpi 600 -o outputs/trajectory.png
 
 # Available options / 查看参数
@@ -80,7 +89,7 @@ The command saves a PNG figure, a raw histogram with metadata (`.npz`), and a su
 from altbc_analyzer import ALTBCAnalyzer
 
 analyzer = ALTBCAnalyzer(
-    "example/POSCAR",
+    "examples/POSCAR",
     center_element="Ge",
     apply_mic=True,
     cutoff=4.0,
@@ -100,9 +109,9 @@ Each selected neighbor pair contributes both ordered directions. Figures show un
 
 每对符合条件的邻居均计入两个有序方向。图片显示未经平滑的直方图，默认除以本图最大值。`normalization` 还支持 `"none"`（原始计数）、`"density"`（显示窗口内的概率密度）和 `"per_center"`（按选定中心原子总数及格面积归一化）。
 
-More examples are available in [quickstart.ipynb](example/quickstart.ipynb) and [make_figures.py](example/make_figures.py).
+More examples are available in [quickstart.ipynb](https://github.com/wangchr1617/altbc_analyzer/blob/main/examples/quickstart.ipynb) and [make_figures.py](https://github.com/wangchr1617/altbc_analyzer/blob/main/examples/make_figures.py).
 
-更多示例见 [quickstart.ipynb](example/quickstart.ipynb) 和 [make_figures.py](example/make_figures.py)。
+更多示例见 [quickstart.ipynb](https://github.com/wangchr1617/altbc_analyzer/blob/main/examples/quickstart.ipynb) 和 [make_figures.py](https://github.com/wangchr1617/altbc_analyzer/blob/main/examples/make_figures.py)。
 
 ## Citation / 引用
 
@@ -125,6 +134,6 @@ MPLBACKEND=Agg pytest -q
 
 ## License / 许可证
 
-This project is open-sourced under the MIT license. See [LICENSE](LICENSE) for details.
+This project is open-sourced under the MIT license. See [LICENSE](https://github.com/wangchr1617/altbc_analyzer/blob/main/LICENSE) for details.
 
-本项目基于 MIT 许可证开源，详见 [LICENSE](LICENSE)。
+本项目基于 MIT 许可证开源，详见 [LICENSE](https://github.com/wangchr1617/altbc_analyzer/blob/main/LICENSE)。

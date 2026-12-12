@@ -151,7 +151,7 @@ def test_repo_example_against_independent_dense_distances():
     from ase.io import read
 
     root = Path(__file__).resolve().parents[1]
-    atoms = read(root / "example/test.xyz", index=0)
+    atoms = read(root / "examples/trajectory.xyz", index=0)
     x = ALTBCAnalyzer("unused", center_element="Ge", apply_mic=False, grid_size=0.02)
     positions = atoms.positions
     r1, r2 = [], []

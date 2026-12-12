@@ -1,6 +1,6 @@
 """Generate figures from repository inputs; all 200 trajectory frames are used.
 
-Run after installing: python example/make_figures.py
+Run after installing: python examples/make_figures.py
 No smoothing/downsampling. Bin width 0.02 Å, 600 dpi, maximum-normalized counts.
 These are structural distributions, not an electronic-mechanism diagnosis.
 """
@@ -21,10 +21,10 @@ OUT.mkdir(exist_ok=True)
 
 for name, source, mode, title in [
     ("poscar_ge", "POSCAR", "SingleSystem", "Ge-centered bond-pair distribution"),
-    ("trajectory_ge", "test.xyz", "MultiSystem", "Ge-centered bond-pair distribution"),
+    ("trajectory_ge", "trajectory.xyz", "MultiSystem", "Ge-centered bond-pair distribution"),
 ]:
     analyzer = ALTBCAnalyzer(
-        ROOT / "example" / source,
+        ROOT / "examples" / source,
         filetype=mode,
         frame_interval=1,
         center_element="Ge",

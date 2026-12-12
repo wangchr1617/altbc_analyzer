@@ -168,7 +168,7 @@ def test_dense_real_poscar_boundary_centers():
 
     from ase.io import read
 
-    atoms = read(Path(__file__).resolve().parents[1] / "example/POSCAR")
+    atoms = read(Path(__file__).resolve().parents[1] / "examples/POSCAR")
     x = ALTBCAnalyzer("unused", apply_mic=True, center_element="Ge", grid_size=0.02)
     bonds = NeighborList(x.cutoff, True).geometry(atoms)
     offsets = np.r_[0, np.cumsum(np.bincount(bonds.i, minlength=len(atoms)))]
