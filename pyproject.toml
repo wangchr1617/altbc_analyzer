@@ -25,6 +25,7 @@ dev = ["pytest>=7", "ruff>=0.9", "build>=1"]
 altbc = "altbc_analyzer.__main__:main"
 
 [project.urls]
+Documentation = "https://wangchr1617.github.io/altbc_analyzer/"
 Homepage = "https://github.com/wangchr1617/altbc_analyzer#readme"
 Repository = "https://github.com/wangchr1617/altbc_analyzer"
 Issues = "https://github.com/wangchr1617/altbc_analyzer/issues"

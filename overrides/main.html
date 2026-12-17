@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  {# Only pages with rendered Arithmatex markup need the math runtime. #}
+  {% if page and 'class="arithmatex"' in page.content %}
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+  {% endif %}
+{% endblock %}

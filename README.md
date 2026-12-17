@@ -1,5 +1,7 @@
 # ALTBC Analyzer
 
+[Documentation (English)](https://wangchr1617.github.io/altbc_analyzer/) · [简体中文文档](https://wangchr1617.github.io/altbc_analyzer/zh/)
+
 ## Project Overview / 项目简介
 
 ALTBC Analyzer is a Python library for angular-limited three-body correlation (ALTBC) analysis of atomistic structures. It uses ASE to read structures, supports periodic cells and element selection, and exports high-resolution PNG figures.
