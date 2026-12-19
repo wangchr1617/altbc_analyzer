@@ -2,6 +2,16 @@
 
 Which bond lengths occur together on opposite sides of a central atom? Angular-limited three-body correlation (ALTBC) collects A–B–C triplets in a chosen angle window around B and bins the two bond lengths together.
 
+[Quickstart](quickstart.md)  [CLI and Python API](api.md)  [Counts and occupancy](frame_hits.md)
+{ .paths }
+
+## Compare a single structure with 200 frames
+
+[![Compare a single structure with 200 frames](examples/bond_lengths.png){ .plot }](bond_lengths.md)
+
+The area under each curve counts ordered triplets per Ge center. [Calculate both profiles](bond_lengths.md)
+{ .caption }
+
 ## Read the map
 
 The horizontal axis is the A–B distance and the vertical axis is the B–C distance. The diagonal represents equal lengths. Off-diagonal intensity shows unequal lengths within the same triplet. Each neighbor pair contributes both orders, so the two mirrored regions carry the same information.

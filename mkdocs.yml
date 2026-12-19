@@ -3,35 +3,55 @@ site_url: https://wangchr1617.github.io/altbc_analyzer/
 repo_url: https://github.com/wangchr1617/altbc_analyzer
 repo_name: wangchr1617/altbc_analyzer
 
+extra_css:
+  - stylesheets/manual.css
+
 theme:
   name: material
   custom_dir: overrides
-  font: false
+  font:
+    text: Roboto
+    code: Roboto Mono
   icon:
     logo: material/chart-scatter-plot
   palette:
-    - scheme: default
-      primary: blue
-      accent: cyan
+    - media: "(prefers-color-scheme)"
+      scheme: default
+      primary: indigo
+      accent: indigo
       toggle:
-        icon: material/weather-night
-        name: Dark mode / 深色模式
-    - scheme: slate
-      primary: blue
-      accent: cyan
+        icon: material/brightness-auto
+        name: Follow system / 跟随系统
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
       toggle:
-        icon: material/weather-sunny
+        icon: material/brightness-7
         name: Light mode / 浅色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Dark mode / 深色模式
   features:
+    - navigation.tabs
     - navigation.sections
+    - navigation.indexes
+    - navigation.footer
     - navigation.top
+    - toc.follow
     - content.code.copy
     - search.suggest
     - search.highlight
+    - search.share
 
 plugins:
   - search:
       lang: [en, zh]
+      jieba_dict_user: overrides/terms.txt
       separator: '[\s\-\u200b]+'
   - i18n:
       docs_structure: suffix
@@ -46,6 +66,9 @@ plugins:
           build: true
           nav_translations:
             Home: 首页
+            Python examples: Python 示例
+            Bond-length profiles: 键长分布
+            Counts and occupancy: 计数与占据率
             Quickstart: 快速上手
             CLI and Python API: 命令行与 Python 接口
 
@@ -58,6 +81,9 @@ markdown_extensions:
       slugify: !!python/name:markdown.extensions.toc.slugify_unicode
   - pymdownx.highlight:
       anchor_linenums: true
+  - pymdownx.snippets:
+      base_path: docs/examples
+      check_paths: true
   - pymdownx.superfences
   - pymdownx.tabbed:
       alternate_style: true
@@ -72,4 +98,7 @@ validation:
 nav:
   - Home: index.md
   - Quickstart: quickstart.md
+  - Python examples:
+    - Bond-length profiles: bond_lengths.md
+    - Counts and occupancy: frame_hits.md
   - CLI and Python API: api.md

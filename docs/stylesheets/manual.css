@@ -1,0 +1,57 @@
+/* Use Material's native type scale, palette and navigation at every breakpoint. */
+.md-typeset .paths {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4em 1.25em;
+  font-size: .875em;
+}
+
+.md-typeset .plot {
+  display: block;
+  width: 100%;
+  background: white;
+}
+
+.md-typeset .caption {
+  margin-top: -.5em;
+  color: var(--md-default-fg-color--light);
+  font-size: .875em;
+  line-height: 1.5;
+}
+
+.md-typeset .caption a {
+  display: inline-block;
+}
+
+.md-typeset .md-button[download] {
+  padding: .45em 1em;
+  font-size: .875em;
+}
+
+.md-typeset :focus-visible {
+  outline: .1rem solid var(--md-accent-fg-color);
+  outline-offset: .15rem;
+}
+
+@media (min-width: 60em) {
+  .md-header__source {
+    width: 14rem;
+  }
+}
+
+/* Standalone tabs have no sibling links. Show the full outline on these pages. */
+@media (min-width: 76.25em) {
+  .md-nav--lifted > .md-nav__list:not(:has(> .md-nav__item--active.md-nav__item--nested)) > .md-nav__item {
+    display: block;
+  }
+
+  .md-nav--lifted > .md-nav__list > .md-nav__item--nested:not(.md-nav__item--active) > label {
+    margin-top: 1.1rem;
+    font-weight: 700;
+    pointer-events: none;
+  }
+
+  .md-nav--lifted > .md-nav__list > .md-nav__item--nested > label .md-nav__icon {
+    display: none;
+  }
+}

@@ -55,3 +55,5 @@ fig, ax = trajectory.plot_grid("outputs/trajectory.png", dpi=600)
 ```
 
 交互分析见[示例笔记本](https://github.com/wangchr1617/altbc_analyzer/blob/main/examples/quickstart.ipynb)，矢量图导出见[绘图脚本](https://github.com/wangchr1617/altbc_analyzer/blob/main/examples/make_figures.py)。比较不同图之前请先阅读[归一化选项](api.md#normalization)。
+
+还可用同一组输入[比较每个 Ge 中心的键长分布](bond_lengths.md)。

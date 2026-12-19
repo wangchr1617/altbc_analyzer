@@ -55,3 +55,5 @@ fig, ax = trajectory.plot_grid("outputs/trajectory.png", dpi=600)
 ```
 
 See the [notebook](https://github.com/wangchr1617/altbc_analyzer/blob/main/examples/quickstart.ipynb) for interactive use and the [figure script](https://github.com/wangchr1617/altbc_analyzer/blob/main/examples/make_figures.py) for vector exports. Review [normalization options](api.md#normalization) before comparing maps.
+
+[Compare profiles per Ge center](bond_lengths.md) using the same inputs.
