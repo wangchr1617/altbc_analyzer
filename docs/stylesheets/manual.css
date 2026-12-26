@@ -2,14 +2,43 @@
 .md-typeset .paths {
   display: flex;
   flex-wrap: wrap;
-  gap: .4em 1.25em;
+  gap: .5em;
   font-size: .875em;
+}
+
+.md-typeset .paths a {
+  padding: .22em .82em;
+  border-radius: 2em;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+.md-typeset .paths a:hover {
+  border-color: currentColor;
 }
 
 .md-typeset .plot {
   display: block;
   width: 100%;
+  max-width: 35rem;
+  margin: 1em auto;
   background: white;
+  padding: clamp(.3rem, 1vw, .8rem);
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: .55rem;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .plot {
+  filter: brightness(.87);
+}
+
+.md-typeset .manual-path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5em;
+  margin-bottom: 1rem;
+  color: var(--md-default-fg-color--light);
+  font-size: .75em;
 }
 
 .md-typeset .caption {
@@ -54,4 +83,27 @@
   .md-nav--lifted > .md-nav__list > .md-nav__item--nested > label .md-nav__icon {
     display: none;
   }
+}
+
+[data-md-color-primary="indigo"][data-md-color-scheme="slate"] {
+  --md-typeset-a-color: #a9b7ff;
+  --md-accent-fg-color: #c4ceff;
+}
+
+.md-typeset a.md-button[download] {
+  color: var(--md-typeset-a-color);
+  border-color: currentColor;
+  border-radius: .32rem;
+}
+
+.md-typeset a.md-button[download]:is(:hover, :focus) {
+  background: var(--md-typeset-a-color);
+  color: var(--md-default-bg-color);
+  border-color: var(--md-typeset-a-color);
+}
+
+/* Keep the source URL readable without changing the copied command. */
+.md-typeset .install pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }

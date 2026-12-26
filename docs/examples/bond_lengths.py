@@ -42,7 +42,10 @@ for data, color, label in [
     ax.stairs(*data, color=color, lw=2, label=label)
     ax.stairs(*data, color=color, fill=True, alpha=0.09)
 ax.set(
-    xlabel="A–Ge distance (Å)", ylabel="Ordered triplets / Ge / Å", xlim=(2.5, 3.8), ylim=(0, None)
+    xlabel="A–Ge distance (Å)",
+    ylabel="Ordered triplets / Ge / Å",
+    xlim=(2.5, 3.8),
+    ylim=(0, None),
 )
 ax.spines[["right", "top"]].set_visible(False)
 ax.legend(frameon=False)

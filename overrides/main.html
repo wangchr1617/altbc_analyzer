@@ -1,9 +1,75 @@
 {% extends "base.html" %}
 
-{% block extrahead %}
-  {{ super() }}
-  {# Only pages with rendered Arithmatex markup need the math runtime. #}
-  {% if page and 'class="arithmatex"' in page.content %}
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+{# Build the header and the replaceable article from the same site-root paths.
+   A 404 has no alternate page, so offer both home pages. #}
+{% set root = config.extra.alternate[0].link %}
+{% set languages = [] %}
+{% for alt in config.extra.alternate %}
+  {% set path = root ~ page.file.alternates[alt.lang].url if page and page != nav.homepage else alt.link %}
+  {% set _ = languages.append(dict(alt, link=path)) %}
+{% endfor %}
+{% macro locale_paths() %}
+  {% for alt in languages %}
+    <span hidden data-locale="{{ alt.lang }}" data-page="{{ alt.link }}"></span>
+  {% endfor %}
+{% endmacro %}
+
+{% block header %}
+  {# Scope the per-page links to Material's header without mutating MkDocs config. #}
+  {% with config = dict(config, extra=dict(config.extra, alternate=languages)) %}
+    {% include "partials/header.html" %}
+  {% endwith %}
+  {% if not page %}{{ locale_paths() }}{% endif %}
+{% endblock %}
+
+{% block content %}
+  {# Material 9.6.21's community template has no path partial. #}
+  {% if page and page != nav.homepage %}
+    <nav class="manual-path" aria-label="{{ '当前位置' if config.theme.language == 'zh' else 'Breadcrumb' }}">
+      <a href="{{ nav.homepage.url | url }}">{{ config.site_name }}</a>
+      <span aria-hidden="true">/</span>
+      {% if page.parent %}
+        {% set first = page.parent.children[0] if page.parent.children else none %}
+        {% if first and first.is_page and first != page %}
+          <a href="{{ first.url | url }}">{{ page.parent.title }}</a>
+        {% else %}
+          <span>{{ page.parent.title }}</span>
+        {% endif %}
+        <span aria-hidden="true">/</span>
+      {% endif %}
+      <span aria-current="page">{{ page.title }}</span>
+    </nav>
   {% endif %}
+  {{ locale_paths() }}
+  {{ super() }}
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script>
+    (() => {
+      // Material changes history before it swaps the article. Update the retained
+      // header immediately, including on back/forward, even on a slow connection.
+      {% if page %}
+      const root = {{ root | tojson }}
+      location$.subscribe(({ pathname }) => {
+        if (!pathname.startsWith(root)) return
+        const route = pathname.slice(root.length).replace(/^zh\//, "")
+        for (const link of document.querySelectorAll(".md-select__link[hreflang]")) {
+          link.href = root + (link.hreflang === "zh" ? "zh/" : "") + route
+        }
+      })
+      {% endif %}
+
+      document$.subscribe(() => {
+        for (const item of document.querySelectorAll("[data-locale][data-page]")) {
+          const link = document.querySelector(`.md-select__link[hreflang="${item.dataset.locale}"]`)
+          if (link) {
+            link.href = new URL(item.dataset.page, location.href).pathname
+            link.target = "_self"
+          }
+        }
+      })
+    })()
+  </script>
 {% endblock %}

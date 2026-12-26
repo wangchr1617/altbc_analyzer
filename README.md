@@ -43,18 +43,20 @@ altbc_analyzer/
 
 ## Installation / 安装
 
-Requires Python 3.9 or later. Until version 0.2.0 is on PyPI, use the source installation below for the CLI and examples on this page.
+Use Python 3.9 or later. Install version 0.2.0 from GitHub to use the CLI and examples below.
 
-需要 Python 3.9 或更高版本，0.2.0 发布前，请按下方源码安装步骤使用本页的 CLI 和示例。
+请使用 Python 3.9 或更高版本。从 GitHub 安装 0.2.0 源码版，以使用下文的命令行和示例。
 
 ```bash
-python -m pip install altbc-analyzer
+python -m pip install "git+https://github.com/wangchr1617/altbc_analyzer.git@main"
 ```
 
-To use the example files in the commands below, run them from a repository checkout.
-以下命令用到了示例文件，请在仓库目录下运行。
+### Install with the example inputs / 获取示例输入并安装
 
-### Install from source / 从源码安装
+To follow the examples, clone the repository and install from its root instead.
+Run the example commands from the same directory.
+
+要复现示例，可直接克隆仓库，在仓库根目录安装并运行后文的命令。
 
 ```bash
 git clone https://github.com/wangchr1617/altbc_analyzer.git
@@ -64,6 +66,10 @@ source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install .
 ```
+
+The PyPI command `pip install altbc-analyzer` currently installs 0.1.0, which lacks the 0.2.0 CLI and examples.
+
+目前 `pip install altbc-analyzer` 从 PyPI 安装的是 0.1.0，不包含本文使用的 0.2.0 命令行和示例。
 
 ## Usage / 使用方法
 

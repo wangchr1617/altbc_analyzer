@@ -3,6 +3,11 @@ site_url: https://wangchr1617.github.io/altbc_analyzer/
 repo_url: https://github.com/wangchr1617/altbc_analyzer
 repo_name: wangchr1617/altbc_analyzer
 
+extra:
+  alternate:
+    - {name: English, lang: en, link: "/altbc_analyzer/"}
+    - {name: 简体中文, lang: zh, link: "/altbc_analyzer/zh/"}
+
 extra_css:
   - stylesheets/manual.css
 
@@ -31,12 +36,13 @@ theme:
         name: Light mode / 浅色模式
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: black
+      primary: indigo
       accent: indigo
       toggle:
         icon: material/brightness-4
         name: Dark mode / 深色模式
   features:
+    - navigation.instant
     - navigation.tabs
     - navigation.sections
     - navigation.indexes
@@ -54,14 +60,17 @@ plugins:
       jieba_dict_user: overrides/terms.txt
       separator: '[\s\-\u200b]+'
   - i18n:
+      reconfigure_material: false
       docs_structure: suffix
       fallback_to_default: true
       languages:
         - locale: en
+          theme: {language: en}
           default: true
           name: English
           build: true
         - locale: zh
+          theme: {language: zh}
           name: 简体中文
           build: true
           nav_translations:

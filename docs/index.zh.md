@@ -26,16 +26,12 @@
 
 ## 安装（Python 3.9 及以上）
 
-从 PyPI 安装发行版。
+使用 Git 和 pip 从 GitHub 安装 0.2.0 源码版。
 
-```bash
-python -m pip install altbc-analyzer
-```
-
-用 Git 和 pip 安装 GitHub 最新代码。本指南使用 0.2.0 接口。如果已安装版本较早，请使用源码版。
-
-```bash
+```{ .bash .install }
 python -m pip install "git+https://github.com/wangchr1617/altbc_analyzer.git@main"
 ```
+
+已有源码时，在仓库根目录运行 `python -m pip install .` 即可。目前 `pip install altbc-analyzer` 从 PyPI 安装的是 0.1.0，不包含本手册使用的 0.2.0 命令行和示例。
 
 按[快速上手](quickstart.md)获取输入并复现两张图。比较不同采样或归一化方式前，先查阅[命令行与 Python 接口](api.md)。

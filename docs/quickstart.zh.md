@@ -16,7 +16,8 @@ python -m pip install .
 
 ```bash
 altbc examples/POSCAR --center Ge --bin-width 0.02 -o outputs/poscar_ge.png
-altbc examples/trajectory.xyz --trajectory --stride 1 --center Ge --bin-width 0.02 -o outputs/trajectory_ge.png
+altbc examples/trajectory.xyz --trajectory --stride 1 --center Ge \
+  --bin-width 0.02 -o outputs/trajectory_ge.png
 ```
 
 每条命令生成同名的 PNG、原始直方图 `.npz` 和报告 `.json`。检查 `frames`（上述输入分别为 1 和 200）以及 `in_range_triplets`。若图为空，请核对晶胞、周期标记、元素名、角度和距离范围。
@@ -30,7 +31,12 @@ altbc examples/trajectory.xyz --trajectory --stride 1 --center Ge --bin-width 0.
 ```python
 from altbc_analyzer import ALTBCAnalyzer
 
-single = ALTBCAnalyzer("examples/POSCAR", center_element="Ge", apply_mic=True, grid_size=0.02)
+single = ALTBCAnalyzer(
+    "examples/POSCAR",
+    center_element="Ge",
+    apply_mic=True,
+    grid_size=0.02,
+)
 counts = single.compute_grid()
 print(single.stats)
 single.save_grid("outputs/single.npz")

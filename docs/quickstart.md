@@ -16,7 +16,8 @@ Select Ge centers in one POSCAR, then accumulate every frame of the extended XYZ
 
 ```bash
 altbc examples/POSCAR --center Ge --bin-width 0.02 -o outputs/poscar_ge.png
-altbc examples/trajectory.xyz --trajectory --stride 1 --center Ge --bin-width 0.02 -o outputs/trajectory_ge.png
+altbc examples/trajectory.xyz --trajectory --stride 1 --center Ge \
+  --bin-width 0.02 -o outputs/trajectory_ge.png
 ```
 
 Each command writes a PNG, a raw `.npz` histogram and a `.json` report with the same stem. Check `frames` (1 and 200 for these inputs) and `in_range_triplets`. If the map is empty, check the cell, PBC flags, element names and both the angle and distance windows.
@@ -30,7 +31,12 @@ Set periodic handling, stride and bin width explicitly to match the CLI. Run the
 ```python
 from altbc_analyzer import ALTBCAnalyzer
 
-single = ALTBCAnalyzer("examples/POSCAR", center_element="Ge", apply_mic=True, grid_size=0.02)
+single = ALTBCAnalyzer(
+    "examples/POSCAR",
+    center_element="Ge",
+    apply_mic=True,
+    grid_size=0.02,
+)
 counts = single.compute_grid()
 print(single.stats)
 single.save_grid("outputs/single.npz")

@@ -26,16 +26,12 @@ Compare peak positions and shape. Independent color scales cannot establish abso
 
 ## Install with Python 3.9 or newer
 
-For the PyPI release, run
+Use Git and pip to install version 0.2.0 from GitHub.
 
-```bash
-python -m pip install altbc-analyzer
-```
-
-For the latest GitHub code, use Git and pip. The examples here describe the 0.2.0 interface. If your installed release predates it, use the source version.
-
-```bash
+```{ .bash .install }
 python -m pip install "git+https://github.com/wangchr1617/altbc_analyzer.git@main"
 ```
+
+If you already have a checkout, run `python -m pip install .` from its root instead. The PyPI command `pip install altbc-analyzer` currently installs 0.1.0, which lacks the 0.2.0 CLI and examples used in this manual.
 
 Follow the [quickstart](quickstart.md) to obtain the inputs and recreate both maps. See the [CLI and Python reference](api.md) before comparing different sampling or normalization settings.

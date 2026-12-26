@@ -31,7 +31,8 @@ print(counts.sum(), hits.sum(), n)
 
 # --8<-- [start:plot]
 fig, axes = plt.subplots(1, 2, figsize=(7, 3.7), layout="constrained")
-for ax, grid, title in zip(axes, [counts, hits], ["Triplets per frame", "Fraction of frames"]):
+titles = ["Triplets per frame", "Fraction of frames"]
+for ax, grid, title in zip(axes, [counts, hits], titles):
     mesh = ax.pcolormesh(edges, edges, grid / n, cmap="magma", vmin=0)
     ax.set(aspect="equal", xlabel="A–Ge (Å)", title=title)
     fig.colorbar(mesh, ax=ax, orientation="horizontal", shrink=0.85)

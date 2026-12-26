@@ -2,7 +2,7 @@ name: Documentation
 
 on:
   push:
-    branches: [main]
+    branches: [main, wchr]
   pull_request:
   workflow_dispatch:
 
@@ -25,8 +25,9 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements-docs.txt
-      - run: python -m pip install -r requirements-docs.txt
+      - run: python -m pip install . -r requirements-docs.txt "playwright>=1.49,<2"
       - run: mkdocs build --strict
+      - run: python tools/check_docs.py --built --browser
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
